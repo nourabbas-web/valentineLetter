@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You My Valentine? ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ff4d6d);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Smooth fade animation */
+.fade {
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Question Section */
+.container {
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background-color: white;
+    color: #ff2e63;
+}
+
+#yesBtn:hover {
+    background-color: #ffe6ec;
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #ff2e63;
+    color: white;
+    position: absolute;
+}
+
+/* Letter Card */
+.letter-container {
+    display: none;
+    position: absolute;
+    width: 85%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #fff0f5, #ffe6f0);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    color: #b3003c;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6em;
+    line-height: 1.8em;
+    animation: smoothAppear 1.2s ease forwards;
+}
+
+/* Scroll styling */
+.letter-container::-webkit-scrollbar {
+    width: 8px;
+}
+.letter-container::-webkit-scrollbar-thumb {
+    background: #ff4d6d;
+    border-radius: 10px;
+}
+
+@keyframes smoothAppear {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    color: rgba(255,255,255,0.6);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container fade" id="questionContainer">
+    <h1>Are You My Valentine? 🌹❤️</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<div class="letter-container" id="letterContainer">
+    <h2 style="text-align:center;">To My Love ❤️</h2>
+
+    <p>
+Dear fiancée ☺️❤️<br><br>
+
+Happy Valentine’s Day to the woman who has given me the best 3 (almost 4) years of my life. When I look back at everything we’ve shared, the laughs, the late-night talks, the little moments that mean so much — I realize those years weren’t just good… they were the most beautiful years I’ve ever lived. And it’s all because of you.<br><br>
+
+Even with the distance between us, my heart has never felt closer to anyone. Being in a long-distance relationship isn’t easy, but loving you is the easiest thing I’ve ever done. Every day apart just makes me more certain that you’re my forever. This summer, when I get down on one knee, it won’t just be a question — it’ll be a promise. A promise that I choose you, every single day, for the rest of my life.<br><br>
+
+I adore you in ways I can’t even fully explain. Your beautiful eyes that I could get lost in forever… your smile that fixes my worst days… every tiny detail about you that makes you perfectly, uniquely you. I don’t just love you — I admire you, I cherish you, I’m so unbelievably proud to call you mine.<br><br>
+
+I can’t wait to finally hold you again, to look into your eyes in person instead of through a screen, to feel your arms around me and remind you how real and strong this love is. Distance may test us, but it could never break what we have.<br><br>
+
+You are my heart, my best friend, my future fiancée, and soon, my forever. 💍❤️<br>
+I love you more than words will ever be able to show.<br><br>
+
+And you will always be my lovely totti, and my fiancée x wife ❤️
+    </p>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const questionContainer = document.getElementById("questionContainer");
+const letterContainer = document.getElementById("letterContainer");
+
+yesBtn.addEventListener("click", () => {
+    questionContainer.style.opacity = "0";
+    questionContainer.style.transform = "scale(0.9)";
+    
+    setTimeout(() => {
+        questionContainer.style.display = "none";
+        letterContainer.style.display = "block";
+        createHearts();
+    }, 700);
+});
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+});
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 25 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
